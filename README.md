@@ -50,6 +50,22 @@ npm run dev
 
 `vercel.json`은 `/workouts/3` 같은 주소로 바로 접속하거나 새로고침해도 404가 나지 않게 합니다.
 
+## 프로그램 흐름
+
+```mermaid
+flowchart TD
+    A["주소 접속"] --> B["Vercel이 index.html 전달<br/>React 앱 시작"]
+    B --> C{"등록된 주소인가?"}
+    C -- 아니요 --> N["404 화면"]
+    C -- 예 --> D{"로그인했나?<br/>(ProtectedRoute)"}
+    D -- 아니요 --> L["/login 로그인"]
+    L -- 성공 --> D
+    D -- 예 --> P["화면 표시<br/>홈 / 목록 / 상세 / 등록 / 수정"]
+    P -- "조회·등록·수정·삭제" --> S[("Supabase<br/>RLS: 본인 기록만 허용")]
+    S -- 결과 --> R["상태(state) 변경"]
+    R -- 다시 렌더링 --> P
+```
+
 ## 라우트
 
 | 경로 | 화면 | 로그인 |

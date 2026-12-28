@@ -38,6 +38,23 @@
 모든 조회 화면이 `AsyncView`를 쓰므로 표시 방식이 같다.
 
 ## 5. 기능 하나의 전체 흐름: 기록 등록
+
+```mermaid
+flowchart TD
+    A["/workouts/new 접속"] --> B["WorkoutForm 표시"]
+    B --> C["분 입력 → values 변경<br/>→ 총 시간 다시 표시"]
+    C --> D["저장 클릭"]
+    D --> E{"validateWorkout<br/>통과?"}
+    E -- 아니요 --> F["입력칸 아래 오류 표시"]
+    F --> C
+    E -- 예 --> G["isSubmitting = true<br/>버튼 비활성화"]
+    G --> H["createWorkout<br/>Supabase에 POST"]
+    H -- 실패 --> I["폼 상단에 오류 표시"]
+    I --> C
+    H -- 성공 --> J["저장 알림 표시"]
+    J --> K["/workouts/:id 상세로 이동"]
+```
+
 1. **라우팅**: `/workouts/new` → `WorkoutNewPage`
 2. **컴포넌트**: `WorkoutForm` 표시
 3. **이벤트 → 상태 → 렌더링**: 분 입력 → `values` 변경 → 총 시간 갱신
