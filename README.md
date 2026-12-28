@@ -212,6 +212,27 @@ props와 state의 흐름은 필터를 예로 들면 다음과 같습니다.
 | 공개 가능한 키와 비밀 키를 구분해야 함 | publishable 키만 사용하고 `.env`는 `.gitignore`로 제외, Vercel에는 환경변수로 등록 |
 | 새로고침하면 로그인 확인 전에 로그인 화면으로 튕길 수 있음 | `AuthContext`의 `isLoading` 동안 `ProtectedRoute`가 로딩을 표시 |
 
+## 상태별 UI 기준
+
+모든 조회 화면은 `AsyncView`가 아래 순서로 판단하고, 로딩·에러·빈 상태는 같은 가운데 정렬 레이아웃을 씁니다.
+
+| 상태 | 담당 | 기본 문구 | 함께 표시 |
+|---|---|---|---|
+| 로딩 | `Loading` | 불러오는 중입니다. | 스피너 |
+| 실패 | `ErrorState` | 요청에 실패했습니다. 다시 시도하세요. | 다시 시도 버튼 |
+| 빈 상태 | `EmptyState` | 표시할 데이터가 없습니다. | 필요하면 이동 버튼 |
+| 성공 | `AsyncView`의 `children` | (각 화면의 내용) | |
+
+## 주요 이벤트 흐름
+
+- **로그인**: 폼 제출 → `signIn` → `user` 변경 → 원래 가려던 화면으로 이동
+- **수정**: 폼 제출 → `updateWorkout` → 알림 → 상세로 이동해 다시 조회
+- **삭제**: 삭제 클릭 → `isConfirming` 변경으로 확인 질문 표시 → `deleteWorkout` → 알림 → 목록으로 이동해 다시 조회
+
+## 폼 검증
+
+등록과 수정은 같은 `WorkoutForm`과 `lib/validateWorkout.js`를 함께 씁니다. 로그인은 검사할 항목이 달라 `LoginPage`에서 따로 검증합니다. 두 폼 모두 입력칸은 `Input`, 제출 중 표시는 `Button`의 `isLoading`을 씁니다.
+
 ## 보너스 과제
 
 | 항목 | 위치 |
