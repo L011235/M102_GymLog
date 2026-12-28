@@ -93,7 +93,9 @@ supabase/
 
 ## 배포 동작 확인 (CRUD)
 
-배포 주소 https://m102-gym-log.vercel.app 에서 기록 1건(12번)을 등록, 수정, 삭제했고 모두 성공했습니다. (2026-12-28)
+배포 주소 https://m102-gym-log.vercel.app 에서 등록, 수정, 삭제를 두 차례 시험했고 모두 성공했습니다.
+
+### 1차: 요청 기록 (12번 기록, 2026-12-28)
 
 | 기능 | 화면 흐름 | Supabase 요청 | 결과 |
 |---|---|---|---|
@@ -102,20 +104,23 @@ supabase/
 | 삭제 | `/workouts/12` 삭제 확인 → 목록으로 이동 | `DELETE /rest/v1/workouts?id=eq.12` | 204 성공 (22:23:10) |
 | 조회 | 목록 `/workouts`, 상세 `/workouts/:id` | `GET /rest/v1/workouts` | 200 성공 (22:23:11) |
 
-| 등록 전 홈 화면 | 등록 |
+![Supabase 요청 기록: POST 201, PATCH 200, DELETE 204](screenshots/supabase-log.png)
+
+### 2차: 화면 캡처 (13번 기록)
+
+12월 방문 횟수가 등록 전 7회 → 등록·수정 후 8회 → 삭제 후 7회로 바뀝니다.
+
+| 1. 등록 전 홈 (방문 7회) | 2. 등록 직후 상세 (총 50분) |
 |---|---|
 | ![등록 전 홈 화면](screenshots/home.png) | ![배포 주소에서 등록한 뒤 상세 화면](screenshots/create.png) |
-| 수정 | 수정 후 홈화면|
+
+| 3. 수정 직후 상세 (총 60분) | 4. 수정 후 홈 (방문 8회) |
 |---|---|
 | ![배포 주소에서 수정한 뒤 상세 화면](screenshots/update.png) | ![배포 주소에서 수정한 뒤 홈 화면](screenshots/home_updated.png) |
 
-| 삭제 직전 | 삭제 후 홈화면 |
+| 5. 삭제 확인 | 6. 삭제 후 홈 (방문 7회) |
 |---|---|
 | ![배포 주소에서 삭제하기 직전 화면](screenshots/delete.png) | ![배포 주소에서 삭제한 뒤 홈 화면](screenshots/home_after_deletion.png) |
-
-Supabase에 남은 요청 기록입니다.
-
-![Supabase 요청 기록: POST 201, PATCH 200, DELETE 204](screenshots/supabase-log.png)
 
 ## 재사용 컴포넌트 (12개)
 
