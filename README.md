@@ -2,8 +2,8 @@
 
 헬스장에 간 날짜와 유산소·근력 운동 시간(분)을 기록하고, 월별 그래프로 확인하는 React SPA입니다.
 
-- 배포 URL: (배포 후 입력)
-- 저장소 URL: (저장소를 만든 후 입력)
+- 배포 URL: https://m102-gym-log.vercel.app
+- 저장소 URL: https://github.com/L011235/M102_GymLog
 
 ## 기술 스택
 
